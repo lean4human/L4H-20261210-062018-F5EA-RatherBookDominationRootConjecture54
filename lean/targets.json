@@ -24,6 +24,30 @@
           "value": "该猜想要求按书页数的奇偶性，完整刻画每个正整数阶书图的计数多项式的实根，并确定实根的位置与重数。"
         }
       },
+      "review": {
+        "boundary_cases": "Section 5, p. 11 explicitly identifies B₁ = C₄. Theorem 2.3, p. 4 gives D(B₁,x) = x²((x+2)²+2), so the first odd case has only the double root zero. The first even page count is two, and all finite endpoints of the stated witness intervals are excluded.",
+        "correspondence": {
+          "conclusion": "The even branch places simple roots below −2 and between −½ and zero. The odd branch places both distinct simple roots between −½ and zero. Both branches give zero multiplicity two and exhaust all real roots.",
+          "correspondence": "The displayed sum equals the source size-class definition by grouping dominating subsets by cardinality. The Lean root predicate packages distinctness, root membership, multiplicities and the real-root equivalence.",
+          "definitions": "The book has a common edge and a pair of distinct additional vertices per page. The polynomial uses the cardinality of each ordinary dominating vertex subset as the exponent of X.",
+          "hypotheses": "The universal parameter is a natural number n with 1 ≤ n. Within that domain the two implications respectively take Even n and Odd n.",
+          "reviewer": "site-review-NDaM0cx29j4z-WFUcJbwrUwJaLdqdHjjuZFYSAINiBw",
+          "scope": "The target states the positive assertion of Conjecture 5.4 on its full positive-order domain. The written one-page consequence and the fixed TrureTuring theorem refute that assertion. This counterexample falls within n ≥ 1 and settles the literal claim. Any restriction to n ≥ 2 lies outside the scope of this argument.",
+          "source_statement": "The fixed arXiv:2604.08998v2 text gives Conjecture 5.4(i)–(ii) in §5, p. 12. The archived comparison locates the same statement in §5, printed p. 12 of v1. Both translations of the frozen manuscript cite v2, with the positive page domain on p. 3 and ordinary domination on p. 1."
+        },
+        "dependencies": "The target builds the graph and counting polynomial from Mathlib SimpleGraph, Finset and Polynomial. The written counterexample follows from the formula credited to [7]. The separate proposed solution uses the fixed TrureTuring refutation, which obtains the same polynomial by counting subsets.",
+        "domains": "Lean uses Fin (2 * n + 2) for the vertices, Fin n for the page index, and real coefficients and real witnesses for the zero classification.",
+        "evidence": {
+          "audit_sha256": "01fdb09cd790def336c7db8d0a45493f061a187bdee0bf599b5a10aa5a032c22",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16c3191e09b720fb37c9737d4f58dde220b3a4edf072b8543da047b0294e43aa"
+        },
+        "nonvacuity": "The domain contains the odd case n = 1 and the even case n = 2. The full vertex set is a dominating subset, so the polynomial has a positive leading coefficient.",
+        "preparer": "site-publication-71b8d76519665a05eb60855d738e62ecc53079ca",
+        "reviewer": "site-review-NDaM0cx29j4z-WFUcJbwrUwJaLdqdHjjuZFYSAINiBw",
+        "source_sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69",
+        "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "71b8d76519665a05eb60855d738e62ecc53079ca",
         "sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
     }
   }
