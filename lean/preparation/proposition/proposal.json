@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, let $B_n$ be the book graph formed by identifying a common edge in $n$ copies of the four-cycle $C_4$.",
+      "id": "positive-page-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All graphs are finite, simple and undirected. The $n$ pages share precisely the common edge and its two endpoints, with all other vertices distinct. In particular $B_1=C_4$.",
+      "id": "shared-edge-book",
+      "lean_fragment": "def RatherBookRootTarget.pageForward (n : ℕ) (u v : Fin (2 * n + 2)) : Prop :=\n  (u.val = 0 ∧ v.val = 1) ∨ ∃ i : Fin n,\n    (u.val = 1 ∧ v.val = 2 * i.val + 2) ∨\n    (u.val = 2 * i.val + 2 ∧ v.val = 2 * i.val + 3) ∨\n    (u.val = 2 * i.val + 3 ∧ v.val = 0)\n\n/-- The shared-edge book with n copies of C₄, with two shared vertices. -/\ndef RatherBookRootTarget.bookGraph (n : ℕ) : SimpleGraph (Fin (2 * n + 2)) where\n  Adj u v := RatherBookRootTarget.pageForward n u v ∨ RatherBookRootTarget.pageForward n v u\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro v h\n    have hn : ¬ RatherBookRootTarget.pageForward n v v := by\n      rintro (⟨h0, h1⟩ | ⟨i, hi⟩)\n      · omega\n      · rcases hi with ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> omega\n    exact h.elim hn hn⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A subset $S\\subseteq V(G)$ is dominating if every vertex outside $S$ has a neighbor in $S$. The polynomial is\n$$D(G,x)=\\sum_{\\substack{S\\subseteq V(G)\\\\ S\\text{ dominates }G}}x^{|S|}.$$\nEach dominating subset contributes once. Root multiplicities are those of this polynomial over $\\mathbb{R}$.",
+      "id": "ordinary-domination-polynomial",
+      "lean_fragment": "noncomputable def RatherBookRootTarget.domSets {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact univ.powerset.filter (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n\n/-- The ordinary domination polynomial with real coefficients. -/\nnoncomputable def RatherBookRootTarget.dominationPolynomial {V : Type*} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) : ℝ[X] :=\n  ∑ S ∈ RatherBookRootTarget.domSets G, (X : ℝ[X]) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n$ is even, $0$ is a double root, there is one simple root in $(-\\infty,-2)$, and one simple root in $(-\\tfrac12,0)$.",
+      "id": "even-real-roots",
+      "lean_fragment": "    (Even n → ∃ a b : ℝ,\n      a < -2 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $n$ is odd, $0$ is a double root, and there are two distinct simple roots in $(-\\tfrac12,0)$.",
+      "id": "odd-real-roots",
+      "lean_fragment": "    (Odd n → ∃ a b : ℝ,\n      -(1 / 2 : ℝ) < a ∧ a < 0 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $n$ is even, $0$ is a double root, there is one simple root in $(-\\infty,-2)$, and one simple root in $(-\\tfrac12,0)$.\n- If $n$ is odd, $0$ is a double root, and there are two distinct simple roots in $(-\\tfrac12,0)$.\n\nThese are all the real roots in each case. Is this assertion true?",
+      "id": "all-real-roots-and-multiplicities",
+      "lean_fragment": "def RatherBookRootTarget.FourRealRoots (p : ℝ[X]) (a b : ℝ) : Prop :=\n  a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n  p.IsRoot 0 ∧ p.IsRoot a ∧ p.IsRoot b ∧\n  p.rootMultiplicity 0 = 2 ∧ p.rootMultiplicity a = 1 ∧ p.rootMultiplicity b = 1 ∧\n  ∀ r : ℝ, p.IsRoot r ↔ r = 0 ∨ r = a ∨ r = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $n\\ge 1$，设 $B_n$ 是由 $n$ 个四边形环 $C_4$ 沿同一条边粘合得到的书图。",
+      "id": "zh-positive-page-count",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- 当 $n$ 为偶数时，$0$ 是二重根，在 $(-\\infty,-2)$ 内恰有一个单根，在 $(-\\tfrac12,0)$ 内恰有一个单根。",
+      "id": "zh-even-real-roots",
+      "lean_fragment": "    (Even n → ∃ a b : ℝ,\n      a < -2 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- 当 $n$ 为奇数时，$0$ 是二重根，在 $(-\\tfrac12,0)$ 内恰有两个互不相同的单根。",
+      "id": "zh-odd-real-roots",
+      "lean_fragment": "    (Odd n → ∃ a b : ℝ,\n      -(1 / 2 : ℝ) < a ∧ a < 0 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- 当 $n$ 为偶数时，$0$ 是二重根，在 $(-\\infty,-2)$ 内恰有一个单根，在 $(-\\tfrac12,0)$ 内恰有一个单根。\n- 当 $n$ 为奇数时，$0$ 是二重根，在 $(-\\tfrac12,0)$ 内恰有两个互不相同的单根。\n\n在两种情形下，上述根均穷尽全部实根。该断言是否成立？",
+      "id": "zh-all-real-roots-and-multiplicities",
+      "lean_fragment": "def RatherBookRootTarget.FourRealRoots (p : ℝ[X]) (a b : ℝ) : Prop :=\n  a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n  p.IsRoot 0 ∧ p.IsRoot a ∧ p.IsRoot b ∧\n  p.rootMultiplicity 0 = 2 ∧ p.rootMultiplicity a = 1 ∧ p.rootMultiplicity b = 1 ∧\n  ∀ r : ℝ, p.IsRoot r ↔ r = 0 ∨ r = a ∨ r = b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-71b8d76519665a05eb60855d738e62ecc53079ca",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes Rather’s complete conjecture on every positive page count. At one page the stated formula gives a double zero and no nonzero real zero, so the odd branch and the universal assertion are false.",
+      "credit": "Rather proposed Conjecture 5.4 in §5, p. 12 of arXiv:2604.08998v2. The archived source comparison locates it in §5, printed p. 12 of v1 as well. Theorem 2.3, p. 4 of v2 credits S. Alikhani, J. I. Brown and S. Jahari [7], listed on p. 17, for the general book polynomial. Its one-page specialization and the identification in the proof of Theorem 5.1, p. 11 give the written counterexample. TrureTuring formalized the negation in RatherBookRootRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "The shared-edge book graphs provide a concrete family for studying how parity affects the number, multiplicities and locations of real zeros of the ordinary domination polynomial.",
+      "statement": "For every integer $n\\ge 1$, let $B_n$ be the book graph formed by identifying a common edge in $n$ copies of the four-cycle $C_4$. The conjecture asserts that its ordinary domination polynomial $D(B_n,x)$ has exactly four real roots counted with multiplicity, as follows:\n\n- If $n$ is even, $0$ is a double root, there is one simple root in $(-\\infty,-2)$, and one simple root in $(-\\tfrac12,0)$.\n- If $n$ is odd, $0$ is a double root, and there are two distinct simple roots in $(-\\tfrac12,0)$.\n\nThese are all the real roots in each case. Is this assertion true?",
+      "title": "Rather’s book-graph domination-root conjecture (Conjecture 5.4)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留 Rather 对所有正整数页数提出的完整猜想。书图通式在一页时只有二重实根零，因而否证奇数分支及完整全称命题。",
+      "credit": "Rather 在 arXiv:2604.08998v2 第 5 节第 12 页提出猜想 5.4，档案亦将 v1 的同一猜想定位在第 5 节印刷第 12 页。v2 第 4 页定理 2.3 的书图通式归于第 17 页参考文献 [7] 的 S. Alikhani、J. I. Brown 和 S. Jahari。取一页并使用第 11 页定理 5.1 证明中的书图识别即可得到书面反例。TrureTuring 在固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的 RatherBookRootRefutation.result 中完成形式化否证。",
+      "motivation": "书图的页数提供了一个具体参数，可以考察奇偶性如何影响普通支配多项式实根的个数、重数与位置。",
+      "statement": "对每个整数 $n\\ge 1$，设 $B_n$ 是由 $n$ 个四边形环 $C_4$ 沿同一条边粘合得到的书图。猜想断言，其普通支配多项式 $D(B_n,x)$ 按重数计算恰有四个实根，具体如下：\n\n- 当 $n$ 为偶数时，$0$ 是二重根，在 $(-\\infty,-2)$ 内恰有一个单根，在 $(-\\tfrac12,0)$ 内恰有一个单根。\n- 当 $n$ 为奇数时，$0$ 是二重根，在 $(-\\tfrac12,0)$ 内恰有两个互不相同的单根。\n\n在两种情形下，上述根均穷尽全部实根。该断言是否成立？",
+      "title": "Rather 的书图支配多项式实根猜想（猜想 5.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062018-F5EA-RatherBookDominationRootConjecture54",
+  "review_scope": {
+    "boundary_cases": "Section 5, p. 11 explicitly identifies B₁ = C₄. Theorem 2.3, p. 4 gives D(B₁,x) = x²((x+2)²+2), so the first odd case has only the double root zero. The first even page count is two, and all finite endpoints of the stated witness intervals are excluded.",
+    "correspondence": {
+      "conclusion": "The even branch places simple roots below −2 and between −½ and zero. The odd branch places both distinct simple roots between −½ and zero. Both branches give zero multiplicity two and exhaust all real roots.",
+      "correspondence": "The displayed sum equals the source size-class definition by grouping dominating subsets by cardinality. The Lean root predicate packages distinctness, root membership, multiplicities and the real-root equivalence.",
+      "definitions": "The book has a common edge and a pair of distinct additional vertices per page. The polynomial uses the cardinality of each ordinary dominating vertex subset as the exponent of X.",
+      "hypotheses": "The universal parameter is a natural number n with 1 ≤ n. Within that domain the two implications respectively take Even n and Odd n.",
+      "reviewer": "site-review-NDaM0cx29j4z-WFUcJbwrUwJaLdqdHjjuZFYSAINiBw",
+      "scope": "The target states the positive assertion of Conjecture 5.4 on its full positive-order domain. The written one-page consequence and the fixed TrureTuring theorem refute that assertion. This counterexample falls within n ≥ 1 and settles the literal claim. Any restriction to n ≥ 2 lies outside the scope of this argument.",
+      "source_statement": "The fixed arXiv:2604.08998v2 text gives Conjecture 5.4(i)–(ii) in §5, p. 12. The archived comparison locates the same statement in §5, printed p. 12 of v1. Both translations of the frozen manuscript cite v2, with the positive page domain on p. 3 and ordinary domination on p. 1."
+    },
+    "dependencies": "The target builds the graph and counting polynomial from Mathlib SimpleGraph, Finset and Polynomial. The written counterexample follows from the formula credited to [7]. The separate proposed solution uses the fixed TrureTuring refutation, which obtains the same polynomial by counting subsets.",
+    "domains": "Lean uses Fin (2 * n + 2) for the vertices, Fin n for the page index, and real coefficients and real witnesses for the zero classification.",
+    "nonvacuity": "The domain contains the odd case n = 1 and the even case n = 2. The full vertex set is a dominating subset, so the polynomial has a positive leading coefficient.",
+    "preparer": "site-publication-71b8d76519665a05eb60855d738e62ecc53079ca",
+    "reviewer": "site-review-NDaM0cx29j4z-WFUcJbwrUwJaLdqdHjjuZFYSAINiBw",
+    "source_sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69",
+    "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "Rather, arXiv:2604.08998v2, Conjecture 5.4(i)–(ii), §5 p. 12. Counterexample from Theorem 2.3, §2 p. 4, and the identification B₁=C₄, §5 p. 11. 猜想见第 12 页，反例由第 4 页定理 2.3 和第 11 页的书图识别直接得到。",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather stated the conjecture. The book-graph polynomial formula is due to S. Alikhani, J. I. Brown and S. Jahari (2016), cited as [7] in Rather. Its order-one specialization directly refutes the odd branch and the full positive-order claim. TrureTuring formalized the refutation in RatherBookRootRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7. This counterexample does not address the amended range n ≥ 2. Bilal Ahmad Rather 提出了猜想。原文引用 [7] 中 Alikhani、Brown 和 Jahari（2016）的公式，其一页特例直接否证奇数分支和完整的正整数阶命题。TrureTuring 在所引固定提交完成形式化否证。反例不涉及修订范围 n ≥ 2。",
+    "revision": "71b8d76519665a05eb60855d738e62ecc53079ca",
+    "sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69"
+  },
+  "source_digest": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69",
+  "sources": {
+    "README.md": {
+      "sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Polynomial\n\n/-- A forward edge along the common edge or one of the four-cycle pages. -/\ndef RatherBookRootTarget.pageForward (n : ℕ) (u v : Fin (2 * n + 2)) : Prop :=\n  (u.val = 0 ∧ v.val = 1) ∨ ∃ i : Fin n,\n    (u.val = 1 ∧ v.val = 2 * i.val + 2) ∨\n    (u.val = 2 * i.val + 2 ∧ v.val = 2 * i.val + 3) ∨\n    (u.val = 2 * i.val + 3 ∧ v.val = 0)\n\n/-- The shared-edge book with n copies of C₄, with two shared vertices. -/\ndef RatherBookRootTarget.bookGraph (n : ℕ) : SimpleGraph (Fin (2 * n + 2)) where\n  Adj u v := RatherBookRootTarget.pageForward n u v ∨ RatherBookRootTarget.pageForward n v u\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro v h\n    have hn : ¬ RatherBookRootTarget.pageForward n v v := by\n      rintro (⟨h0, h1⟩ | ⟨i, hi⟩)\n      · omega\n      · rcases hi with ⟨h0, h1⟩ | ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> omega\n    exact h.elim hn hn⟩\n\n/-- All ordinary dominating vertex subsets, each counted once. -/\nnoncomputable def RatherBookRootTarget.domSets {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) : Finset (Finset V) := by\n  classical\n  exact univ.powerset.filter (fun S => ∀ v, v ∈ S ∨ ∃ w ∈ S, G.Adj v w)\n\n/-- The ordinary domination polynomial with real coefficients. -/\nnoncomputable def RatherBookRootTarget.dominationPolynomial {V : Type*} [Fintype V]\n    [DecidableEq V] (G : SimpleGraph V) : ℝ[X] :=\n  ∑ S ∈ RatherBookRootTarget.domSets G, (X : ℝ[X]) ^ S.card\n\n/-- Exactly one double real root at zero and two distinct nonzero simple real roots. -/\ndef RatherBookRootTarget.FourRealRoots (p : ℝ[X]) (a b : ℝ) : Prop :=\n  a ≠ 0 ∧ b ≠ 0 ∧ a ≠ b ∧\n  p.IsRoot 0 ∧ p.IsRoot a ∧ p.IsRoot b ∧\n  p.rootMultiplicity 0 = 2 ∧ p.rootMultiplicity a = 1 ∧ p.rootMultiplicity b = 1 ∧\n  ∀ r : ℝ, p.IsRoot r ↔ r = 0 ∨ r = a ∨ r = b\n\n/-- Rather, arXiv:2604.08998v2, Conjecture 5.4, for every positive n. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (Even n → ∃ a b : ℝ,\n      a < -2 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b) ∧\n    (Odd n → ∃ a b : ℝ,\n      -(1 / 2 : ℝ) < a ∧ a < 0 ∧ -(1 / 2 : ℝ) < b ∧ b < 0 ∧\n      RatherBookRootTarget.FourRealRoots\n        (RatherBookRootTarget.dominationPolynomial (RatherBookRootTarget.bookGraph n)) a b)\n",
+    "state": "preparing",
+    "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
+  },
+  "target_id": "proposition"
+}

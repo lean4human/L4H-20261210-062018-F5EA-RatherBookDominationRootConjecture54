@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The p. 11 identification B₁ = C₄ explicitly confirms the lowest valid page count.",
+      "clause": "positive-page-count",
+      "conclusion": "The two parity clauses are both obligations for the universally specified book family.",
+      "definitions": "Page count measures the number of four-cycles sharing the edge of one book.",
+      "dependencies": "The domain comes from the source graph definition and the standard natural-number order.",
+      "hypotheses": "The definition in §2 p. 3 gives n ≥ 1 and supplies the domain for both implications on p. 12.",
+      "nonvacuity": "One page satisfies the odd antecedent and two pages satisfy the even antecedent.",
+      "quantifiers": "The universal binder covers every natural n and the antecedent 1 ≤ n is inclusive.",
+      "scope_and_credit": "Rather poses the full positive-page conjecture. The n ≥ 2 range in Proposition 5.3 names the even existence result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the graph has four vertices and just the four edges of a single C₄.",
+      "clause": "shared-edge-book",
+      "conclusion": "The edges form the page cycle 0–1–(2i+2)–(2i+3)–0, sharing only the common edge and its endpoints across pages.",
+      "definitions": "Vertices 0 and 1 are shared. The pairs 2i+2 and 2i+3 index the distinct private vertices of the pages.",
+      "dependencies": "The paper definition in §2 p. 3 and figure 1(b) give the construction represented by SimpleGraph and Fin.",
+      "hypotheses": "The graph is finite and loopless. Symmetric adjacency realizes the source undirected edge identification.",
+      "nonvacuity": "The common edge exists for every positive n and every page index contributes two vertices.",
+      "quantifiers": "For each n and each page index i in Fin n, the construction contributes exactly the three page edges outside the common edge.",
+      "scope_and_credit": "This graph model follows Rather’s §2 definition and the explicit order-one identification on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set passes the membership disjunct. For these nonempty books the empty set fails the domination test.",
+      "clause": "ordinary-domination-polynomial",
+      "conclusion": "Grouping the resulting finite sum by subset size yields the coefficient d(G,i) from §1 p. 1 for each i.",
+      "definitions": "A vertex is covered if it lies in S or has an adjacent vertex in S. Each qualifying S contributes X to the power of its cardinality.",
+      "dependencies": "Finset powerset enumerates each subset once and Polynomial X records its size. The target uses the definition directly.",
+      "hypotheses": "The definitions use a finite vertex type and the given simple graph adjacency. The polynomial coefficients are real.",
+      "nonvacuity": "The full vertex set contributes a term and every coefficient counts subsets of the specified size.",
+      "quantifiers": "For each subset S of the finite vertex set, the filter requires a membership or adjacency witness for every vertex.",
+      "scope_and_credit": "Rather gives the ordinary counting definition on p. 1. Theorem 2.3 on p. 4 attributes the general book formula to Alikhani, Brown and Jahari [7], listed on p. 17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive even page count is two. The open intervals exclude −2, −½ and zero at their respective boundaries.",
+      "clause": "even-real-roots",
+      "conclusion": "The bounds a < −2 and −½ < b < 0 give one simple root in each of the two original open intervals.",
+      "definitions": "The witnesses are actual real zeros with multiplicity one, and zero has multiplicity two.",
+      "dependencies": "FourRealRoots supplies multiplicities and excludes further real zeros beyond the three specified values.",
+      "hypotheses": "The branch assumes the common 1 ≤ n bound and Even n. Its two interval endpoints are strict.",
+      "nonvacuity": "The parity antecedent is inhabited by n = 2 and each interval is a nonempty subset of the real line.",
+      "quantifiers": "For each allowed even n, there must exist two real witnesses a and b for the indicated roots.",
+      "scope_and_credit": "Rather’s Proposition 5.3 establishes existence in the stated intervals. Conjecture 5.4(i) asks for the exact count and multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the odd antecedent holds and p. 11 identifies B₁ = C₄. Substitution into Theorem 2.3 gives x²((x+2)²+2), so zero is the only real root.",
+      "clause": "odd-real-roots",
+      "conclusion": "Each of a and b lies strictly between −½ and zero, and these two roots and the double root zero exhaust the real zeros.",
+      "definitions": "The Lean root predicate makes both witnesses nonzero and distinct and records exact simple multiplicity at each witness.",
+      "dependencies": "The graph and counting definitions specify the actual polynomial. The fixed upstream refutation applies to the same odd branch.",
+      "hypotheses": "The branch assumes the common 1 ≤ n bound and Odd n. Both witness bounds are strict.",
+      "nonvacuity": "The antecedent holds at n = 1 and the interval contains distinct real numbers as possible locations.",
+      "quantifiers": "For each allowed odd n, there must exist two distinct real witnesses a and b satisfying the same open interval bounds.",
+      "scope_and_credit": "Rather poses part (ii). Its one-page counterexample follows from the book formula credited to Alikhani, Brown and Jahari [7]. The fixed TrureTuring result formalizes the negation of the full statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is listed separately from both negative witnesses. Neither witness can be counted twice.",
+      "clause": "all-real-roots-and-multiplicities",
+      "conclusion": "The equivalence excludes every additional real zero. Together the specified multiplicities give exactly four roots counted with multiplicity.",
+      "definitions": "The shared predicate asserts three actual roots, pairwise distinctness, and algebraic multiplicities two, one and one.",
+      "dependencies": "Mathlib Polynomial.IsRoot and Polynomial.rootMultiplicity express the vanishing and multiplicities used in both branches.",
+      "hypotheses": "The predicate applies to the real-coefficient domination polynomial of the book in whichever parity branch holds.",
+      "nonvacuity": "The roots must exist explicitly and the finite book polynomial has a nonzero term from its full vertex set.",
+      "quantifiers": "For any real r, the root predicate is equivalent to membership among zero and the two branch-specific real witnesses.",
+      "scope_and_credit": "The count and multiplicities come from both clauses of Conjecture 5.4. This is a classification of real zeros.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The p. 11 identification B₁ = C₄ explicitly confirms the lowest valid page count.",
+      "clause": "zh-positive-page-count",
+      "conclusion": "The two parity clauses are both obligations for the universally specified book family.",
+      "definitions": "Page count measures the number of four-cycles sharing the edge of one book.",
+      "dependencies": "The domain comes from the source graph definition and the standard natural-number order.",
+      "hypotheses": "The definition in §2 p. 3 gives n ≥ 1 and supplies the domain for both implications on p. 12.",
+      "nonvacuity": "One page satisfies the odd antecedent and two pages satisfy the even antecedent.",
+      "quantifiers": "中译的“对每个整数”与 1 ≤ n 的限制一起覆盖全部正整数页数，恰由 Lean 的自然数全称量词及其前提表达。",
+      "scope_and_credit": "Rather poses the full positive-page conjecture. The n ≥ 2 range in Proposition 5.3 names the even existence result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive even page count is two. The open intervals exclude −2, −½ and zero at their respective boundaries.",
+      "clause": "zh-even-real-roots",
+      "conclusion": "中译的两个开区间分别对应 a < −2 与 −½ < b < 0，单根和二重根由 FourRealRoots 的精确重数给出。",
+      "definitions": "The witnesses are actual real zeros with multiplicity one, and zero has multiplicity two.",
+      "dependencies": "FourRealRoots supplies multiplicities and excludes further real zeros beyond the three specified values.",
+      "hypotheses": "The branch assumes the common 1 ≤ n bound and Even n. Its two interval endpoints are strict.",
+      "nonvacuity": "The parity antecedent is inhabited by n = 2 and each interval is a nonempty subset of the real line.",
+      "quantifiers": "For each allowed even n, there must exist two real witnesses a and b for the indicated roots.",
+      "scope_and_credit": "Rather’s Proposition 5.3 establishes existence in the stated intervals. Conjecture 5.4(i) asks for the exact count and multiplicities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the odd antecedent holds and p. 11 identifies B₁ = C₄. Substitution into Theorem 2.3 gives x²((x+2)²+2), so zero is the only real root.",
+      "clause": "zh-odd-real-roots",
+      "conclusion": "中译要求互不相同的两个单根，两个见证均使用 −½ < r < 0 的严格不等式，而且零是二重根。",
+      "definitions": "The Lean root predicate makes both witnesses nonzero and distinct and records exact simple multiplicity at each witness.",
+      "dependencies": "The graph and counting definitions specify the actual polynomial. The fixed upstream refutation applies to the same odd branch.",
+      "hypotheses": "The branch assumes the common 1 ≤ n bound and Odd n. Both witness bounds are strict.",
+      "nonvacuity": "The antecedent holds at n = 1 and the interval contains distinct real numbers as possible locations.",
+      "quantifiers": "For each allowed odd n, there must exist two distinct real witnesses a and b satisfying the same open interval bounds.",
+      "scope_and_credit": "Rather poses part (ii). Its one-page counterexample follows from the book formula credited to Alikhani, Brown and Jahari [7]. The fixed TrureTuring result formalizes the negation of the full statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is listed separately from both negative witnesses. Neither witness can be counted twice.",
+      "clause": "zh-all-real-roots-and-multiplicities",
+      "conclusion": "中译明确穷尽全部实根，Lean 对每个实数验证零点当且仅当它是零、a 或 b，三者重数合计为四。",
+      "definitions": "The shared predicate asserts three actual roots, pairwise distinctness, and algebraic multiplicities two, one and one.",
+      "dependencies": "Mathlib Polynomial.IsRoot and Polynomial.rootMultiplicity express the vanishing and multiplicities used in both branches.",
+      "hypotheses": "The predicate applies to the real-coefficient domination polynomial of the book in whichever parity branch holds.",
+      "nonvacuity": "The roots must exist explicitly and the finite book polynomial has a nonzero term from its full vertex set.",
+      "quantifiers": "For any real r, the root predicate is equivalent to membership among zero and the two branch-specific real witnesses.",
+      "scope_and_credit": "The count and multiplicities come from both clauses of Conjecture 5.4. This is a classification of real zeros.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16c3191e09b720fb37c9737d4f58dde220b3a4edf072b8543da047b0294e43aa",
+  "repository": "lean4human/L4H-20261210-062018-F5EA-RatherBookDominationRootConjecture54",
+  "reviewer_operation": "site-review-NDaM0cx29j4z-WFUcJbwrUwJaLdqdHjjuZFYSAINiBw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The revised English and Chinese statements preserve both clauses of Conjecture 5.4 from v2 §5, p. 12, also located in v1 by the archived source comparison. The ordinary counting definition on p. 1 and graph construction for n ≥ 1 on p. 3 agree with the frozen Lean definitions. The target preserves each strict bound, the distinct simple roots, the double root zero and exhaustiveness over the real numbers. At the legal odd boundary the p. 11 identity B₁ = C₄ and Theorem 2.3 on p. 4 yield x²((x+2)²+2). The formula is credited to authors of [7] on p. 17 and the formal negation to the fixed TrureTuring declaration.",
+  "source_digest": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69",
+  "target_id": "proposition"
+}
