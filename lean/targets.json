@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062018-F5EA-RatherBookDominationRootConjecture54",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, let $B_n$ be the book graph formed by identifying a common edge in $n$ copies of the four-cycle $C_4$. The conjecture asserts that its ordinary domination polynomial $D(B_n,x)$ has exactly four real roots counted with multiplicity, as follows:\n\n- If $n$ is even, $0$ is a double root, there is one simple root in $(-\\infty,-2)$, and one simple root in $(-\\tfrac12,0)$.\n- If $n$ is odd, $0$ is a double root, and there are two distinct simple roots in $(-\\tfrac12,0)$.\n\nThese are all the real roots in each case. Is this assertion true?",
+          "title": "Rather’s book-graph domination-root conjecture (Conjecture 5.4)",
+          "value": "The conjecture asks for an exhaustive, parity-dependent description of the real zeros of a graph-counting polynomial at every positive book order, including their multiplicities and sharp locations."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，设 $B_n$ 是由 $n$ 个四边形环 $C_4$ 沿同一条边粘合得到的书图。猜想断言，其普通支配多项式 $D(B_n,x)$ 按重数计算恰有四个实根，具体如下：\n\n- 当 $n$ 为偶数时，$0$ 是二重根，在 $(-\\infty,-2)$ 内恰有一个单根，在 $(-\\tfrac12,0)$ 内恰有一个单根。\n- 当 $n$ 为奇数时，$0$ 是二重根，在 $(-\\tfrac12,0)$ 内恰有两个互不相同的单根。\n\n在两种情形下，上述根均穷尽全部实根。该断言是否成立？",
+          "title": "Rather 的书图支配多项式实根猜想（猜想 5.4）",
+          "value": "该猜想要求按书页数的奇偶性，完整刻画每个正整数阶书图的计数多项式的实根，并确定实根的位置与重数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "arXiv:2604.08998v2, §5, Conjecture 5.4(i)–(ii), printed and PDF p. 12. §1, p. 1 and §2, p. 3 define the polynomial and graph. 第 5 节猜想 5.4(i)–(ii)，印刷及 PDF 第 12 页。",
+        "path": "README.md",
+        "prior_credit": "Rather states the conjecture and proves the even-order existence result in Proposition 5.3. TrureTuring contributors establish the literal negation of the complete positive-order claim at the cited revision in RatherBookRootRefutation.result, using the permitted value n = 1. The possible amended range n ≥ 2 is outside that result. 原作者提出猜想，并在命题 5.3 证明偶数阶情形的实根存在性。TrureTuring 贡献者在所引固定提交中以允许的 n = 1 为反例，否证完整的正整数阶猜想。n ≥ 2 的修订命题属于另一范围。",
+        "revision": "43ec508f5b8c399285a9ace78523e1b5377ec58d",
+        "sha256": "0e59ff7aae39442be1383339fd03ccc5b097e85e0c7e1b0b85006a1818e53b90"
+      },
+      "state": "preparing",
+      "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
+    }
+  }
 }
