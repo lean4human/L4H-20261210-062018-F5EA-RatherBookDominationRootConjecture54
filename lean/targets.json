@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "open-question",
+      "kind": "written-result",
       "reading": {
         "en": {
           "statement": "For every integer $n\\ge 1$, let $B_n$ be the book graph formed by identifying a common edge in $n$ copies of the four-cycle $C_4$. The conjecture asserts that its ordinary domination polynomial $D(B_n,x)$ has exactly four real roots counted with multiplicity, as follows:\n\n- If $n$ is even, $0$ is a double root, there is one simple root in $(-\\infty,-2)$, and one simple root in $(-\\tfrac12,0)$.\n- If $n$ is odd, $0$ is a double root, and there are two distinct simple roots in $(-\\tfrac12,0)$.\n\nThese are all the real roots in each case. Is this assertion true?",
@@ -28,11 +28,11 @@
         "authors": [
           "Bilal Ahmad Rather"
         ],
-        "locator": "arXiv:2604.08998v2, §5, Conjecture 5.4(i)–(ii), printed and PDF p. 12. §1, p. 1 and §2, p. 3 define the polynomial and graph. 第 5 节猜想 5.4(i)–(ii)，印刷及 PDF 第 12 页。",
+        "locator": "Rather, arXiv:2604.08998v2, Conjecture 5.4(i)–(ii), §5 p. 12. Counterexample from Theorem 2.3, §2 p. 4, and the identification B₁=C₄, §5 p. 11. 猜想见第 12 页，反例由第 4 页定理 2.3 和第 11 页的书图识别直接得到。",
         "path": "README.md",
-        "prior_credit": "Rather states the conjecture and proves the even-order existence result in Proposition 5.3. TrureTuring contributors establish the literal negation of the complete positive-order claim at the cited revision in RatherBookRootRefutation.result, using the permitted value n = 1. The possible amended range n ≥ 2 is outside that result. 原作者提出猜想，并在命题 5.3 证明偶数阶情形的实根存在性。TrureTuring 贡献者在所引固定提交中以允许的 n = 1 为反例，否证完整的正整数阶猜想。n ≥ 2 的修订命题属于另一范围。",
-        "revision": "43ec508f5b8c399285a9ace78523e1b5377ec58d",
-        "sha256": "0e59ff7aae39442be1383339fd03ccc5b097e85e0c7e1b0b85006a1818e53b90"
+        "prior_credit": "Bilal Ahmad Rather stated the conjecture. The book-graph polynomial formula is due to S. Alikhani, J. I. Brown and S. Jahari (2016), cited as [7] in Rather. Its order-one specialization directly refutes the odd branch and the full positive-order claim. TrureTuring formalized the refutation in RatherBookRootRefutation.result at 60e05b8f00446405fcf3d4251896a4c004852ef7. This counterexample does not address the amended range n ≥ 2. Bilal Ahmad Rather 提出了猜想。原文引用 [7] 中 Alikhani、Brown 和 Jahari（2016）的公式，其一页特例直接否证奇数分支和完整的正整数阶命题。TrureTuring 在所引固定提交完成形式化否证。反例不涉及修订范围 n ≥ 2。",
+        "revision": "71b8d76519665a05eb60855d738e62ecc53079ca",
+        "sha256": "698285077333ccf9a87f9789b9062ac91f6c21586e9b2144b0990186fd32ec69"
       },
       "state": "preparing",
       "target_digest": "42fa1f1c180576a09f337097a0651d81a90ed22bfda20f468a04aeaef064050e"
